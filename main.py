@@ -20,3 +20,12 @@ MENU = {
     }
 }
 RESOURCES = {"water": 400, "milk": 500, "coffee": 200}
+
+#TODO 1: ask user for drink
+
+machine_working = True
+
+while machine_working:
+    choice = input('What would you like to drink(espresso/latte/cappucino):').lower()
+    if choice == 'off':
+        machine_working = False

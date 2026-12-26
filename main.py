@@ -21,6 +21,14 @@ MENU = {
 }
 RESOURCES = {"water": 400, "milk": 500, "coffee": 200}
 
+def print_fiche():
+    print('Following resources available')
+    print('-------------------')
+    print(f'Water: {RESOURCES["water"]} ml.')
+    print(f'Milk: {RESOURCES["milk"]} ml.')
+    print(f'Coffee: {RESOURCES["coffee"]} g.')
+    print('-------------------')
+
 #TODO 1: ask user for drink
 
 machine_working = True
@@ -29,5 +37,10 @@ while machine_working:
     choice = input('What would you like to drink(espresso/latte/cappucino):').lower()
     if choice == 'off':
         machine_working = False
-
 #TODO 2: print report for machine owner
+    elif choice == 'report':
+        print_fiche()
+    else:
+        pass
+
+

@@ -19,11 +19,29 @@ MENU = {
         }, "cost": 3.0
     }
 }
-RESOURCES = {"water": 100, "milk": 100, "coffee": 100}
+RESOURCES = {"water": 600, "milk": 500, "coffee": 400}
 
-def is_payment_sufficient() -> bool:
-    "returns True if enough coins inserted, else False"
-    pass
+total = 0
+profit = 0
+
+
+def is_payment_sufficient(user_payment: float, drink_cost: float) -> bool:
+    """ returns True if payment is sufficient else False"""
+    if user_payment >= drink_cost:
+        return True
+    else:
+        print("not enough coins inserted.")
+        return False
+
+
+def process_coins() -> float:
+    "returns total amount of coins inserted"
+    global total
+    total = int(input('How many quarters inserted: ')) * 0.25
+    total += int(input('How many dimes inserted: ')) * 0.1
+    total += int(input('How many nickles inserted: ')) * 0.05
+    total += int(input('How many pennies inserted: ')) * 0.01
+    return round(total, 2)
 
 def is_resource_sufficient(order_ingredients) -> bool:
     """returns True if resource sufficient else, False"""
@@ -58,8 +76,9 @@ while machine_working:
         drink = MENU[choice]
         if is_resource_sufficient(drink["ingredients"]):
             #TODO 4: process coins
-            if is_payment_sufficient():
-                pass
+            payment = process_coins()
+            if is_payment_sufficient(payment, drink["cost"]):
+                print("payment sufficient")
 
 
 

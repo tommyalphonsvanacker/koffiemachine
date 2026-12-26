@@ -29,3 +29,5 @@ while machine_working:
     choice = input('What would you like to drink(espresso/latte/cappucino):').lower()
     if choice == 'off':
         machine_working = False
+
+#TODO 2: print report for machine owner

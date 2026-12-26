@@ -21,6 +21,12 @@ MENU = {
 }
 RESOURCES = {"water": 400, "milk": 500, "coffee": 200}
 
+def is_resource_sufficient(order_ingredients) -> bool:
+    for item in order_ingredients:
+        if RESOURCES[item] >= order_ingredients[item] :
+            return True
+    return False
+
 def print_fiche():
     print('Following resources available')
     print('-------------------')
@@ -41,6 +47,11 @@ while machine_working:
     elif choice == 'report':
         print_fiche()
     else:
-        pass
+        #TODO 3: check sufficient resources available
+        drink = MENU[choice]
+        if is_resource_sufficient(drink["ingredients"]):
+            #TODO 4: process coins
+            print('resource sufficient')
+
 
 

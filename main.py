@@ -19,13 +19,20 @@ MENU = {
         }, "cost": 3.0
     }
 }
-RESOURCES = {"water": 400, "milk": 500, "coffee": 200}
+RESOURCES = {"water": 100, "milk": 100, "coffee": 100}
+
+def is_payment_sufficient() -> bool:
+    "returns True if enough coins inserted, else False"
+    pass
 
 def is_resource_sufficient(order_ingredients) -> bool:
+    """returns True if resource sufficient else, False"""
     for item in order_ingredients:
         if RESOURCES[item] >= order_ingredients[item] :
             return True
-    return False
+        else:
+            print(f'Sorry. insufficient {item} available.')
+            return False
 
 def print_fiche():
     print('Following resources available')
@@ -51,7 +58,8 @@ while machine_working:
         drink = MENU[choice]
         if is_resource_sufficient(drink["ingredients"]):
             #TODO 4: process coins
-            print('resource sufficient')
+            if is_payment_sufficient():
+                pass
 
 
 

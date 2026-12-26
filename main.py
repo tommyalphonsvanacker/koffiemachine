@@ -24,10 +24,21 @@ RESOURCES = {"water": 600, "milk": 500, "coffee": 400}
 total = 0
 profit = 0
 
+def make_coffee(drink_name, drink_ingredients, drink_cost):
+    global profit
+    for item in drink_ingredients:
+        RESOURCES[item] -= drink_ingredients[item]
+    
+    profit += float(drink_cost)
+    print(f'Here is your {drink_name}')
+
+
 
 def is_payment_sufficient(user_payment: float, drink_cost: float) -> bool:
     """ returns True if payment is sufficient else False"""
     if user_payment >= drink_cost:
+        refund_value = round(user_payment - drink_cost,2)
+        print(f'Here is your refund: ${refund_value}')
         return True
     else:
         print("not enough coins inserted.")
@@ -58,6 +69,7 @@ def print_fiche():
     print(f'Water: {RESOURCES["water"]} ml.')
     print(f'Milk: {RESOURCES["milk"]} ml.')
     print(f'Coffee: {RESOURCES["coffee"]} g.')
+    print(f'Money: ${profit}')
     print('-------------------')
 
 #TODO 1: ask user for drink
@@ -78,7 +90,8 @@ while machine_working:
             #TODO 4: process coins
             payment = process_coins()
             if is_payment_sufficient(payment, drink["cost"]):
-                print("payment sufficient")
+                #TODO 5: make coffee
+                make_coffee(choice, drink["ingredients"], drink["cost"])
 
 
 
